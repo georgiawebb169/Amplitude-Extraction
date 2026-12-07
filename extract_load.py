@@ -42,7 +42,7 @@ if __name__ == "__main__":
     
     # --- STEP 1: EXTRACT ---
     logger.info(f"Step 1: Extracting Amplitude data for date: {yesterday_dt.strftime('%Y-%m-%d')}...")
-    extract_success = extract_amplitude_data(
+    extract_success = extract_amplitude_data( 
         api_key=AMP_API_KEY,
         secret_key=AMP_SECRET_KEY,
         start_time=start_time,
@@ -51,7 +51,7 @@ if __name__ == "__main__":
     )
     
     # --- STEP 2: LOAD (Only runs if Step 1 succeeds) ---
-    if extract_success:
+    if extract_success: #if extract_success: is shorthand for if extract_success == True:
         logger.info("Step 1 Complete! Proceeding to Step 2: Uploading to Amazon S3...")
         
         load_success = load_data_to_s3(
