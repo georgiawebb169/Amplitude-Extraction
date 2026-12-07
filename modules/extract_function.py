@@ -48,7 +48,7 @@ def extract_amplitude_data(start_time, end_time, api_key, secret_key, main_folde
         logging.info(f"Saved initial zipped file: {zip_filepath}")
         
         # Create folder where unzipped files will go (using start date to name the folder)
-        date_str = start_time[:8] # Extracts 'YYYYMMDD' from 'YYYYMMDDT00'
+        date_str = start_time[:8] # Extracts 'YYYYMMDD' from 'YYYYMMDDT00' # take first 8 letters
         extract_folder = os.path.join(main_folder, f"json_{date_str}")
         os.makedirs(extract_folder, exist_ok=True)
         
